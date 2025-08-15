@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Mind at Ease Coloring Book</title>
+  <link rel="stylesheet" href="landing.css">
+</head>
+<body>
+  <header class="header" id="header">
+    <a href="#" class="logo">Mind at Ease</a>
+    
+    <div class="menu-toggle" id="menu-toggle">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    
+    <ul class="navigation" id="navigation">
+      <li><a href="#home" class="active">Home</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#preview">Preview</a></li>
+      <li><a href="#order">Order</a></li>
+    </ul>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="bg-gradient"></div>
+    <div class="floating-shapes">
+      <div class="shape square" style="top: 20%; left: 10%;"></div>
+      <div class="shape circle" style="top: 60%; left: 20%;"></div>
+      <div class="shape triangle" style="top: 30%; left: 80%;"></div>
+      <div class="shape square" style="top: 70%; left: 70%;"></div>
+      <div class="shape circle" style="top: 10%; left: 50%;"></div>
+    </div>
+    
+    <div class="container">
+      <div class="row">
+        <div class="col">
+          <h1 class="section-title">Unleash Your Creativity</h1>
+          <p style="text-align: center; margin-bottom: 50px; max-width: 600px; margin-left: auto; margin-right: auto;">
+            Our premium coloring book takes you on a journey through magical worlds with 40+ stunning illustrations
+          </p>
+        </div>
+      </div>
+      
+      <div class="book-wrapper">
+        <div class="book" id="book">
+          <div class="book-spine"></div>
+          <div class="book-page page-1"></div>
+          <div class="book-page page-2"></div>
+          <div class="book-page page-3"></div>
+          <div class="book-page page-4"></div>
+          <div class="book-cover">
+            <h2 class="book-title">Oceanic Odyssey</h2>
+            <p class="book-subtitle">Coloring Adventure</p>
+            <div class="book-image"></div>
+          </div>
+          <div class="book-back">
+            <h3>About This Book</h3>
+            <p>40+ beautiful illustrations</p>
+            <p>Premium quality paper</p>
+            <p>Perfect for all ages</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="content-section" id="features">
+    <div class="container">
+      <h2 class="section-title">Why You'll Love It</h2>
+      
+      <div class="features">
+        <div class="feature-card">
+          <div class="feature-icon">🎨</div>
+          <h3>Premium Designs</h3>
+          <p>Carefully and artistically crafted illustrations to inspire your creativity and imagination.</p>
+        </div>
+        
+        <div class="feature-card">
+          <div class="feature-icon">📱</div>
+          <h3>Digital Companion</h3>
+          <p>Scan the QR code to unlock digital versions of each page to color on your tablet or smartphone.</p>
+        </div>
+        
+        <div class="feature-card">
+          <div class="feature-icon">✨</div>
+          <h3>Therapeutic Benefits</h3>
+          <p>Our Coloring books are designed to promote relaxation and reduce stress through mindful coloring Through Art therapy you can express your emotions and better your mental health.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="content-section" id="preview">
+    <div class="container">
+      <h2 class="section-title">Peek Inside</h2>
+      
+      <div class="pages-preview">
+        <div class="coloring-page page1">
+          <img src="/api/placeholder/280/400" alt="Coloring page 1" class="page-img">
+        </div>
+        <div class="coloring-page page2">
+          <img src="/api/placeholder/280/400" alt="Coloring page 2" class="page-img">
+        </div>
+        <div class="coloring-page page3">
+          <img src="/api/placeholder/280/400" alt="Coloring page 3" class="page-img">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section" id="order">
+    <div class="color-dots">
+      <div class="dot" style="width: 50px; height: 50px; background: #ff9a9e; top: 20%; left: 10%;"></div>
+      <div class="dot" style="width: 80px; height: 80px; background: #ffd166; top: 60%; left: 20%;"></div>
+      <div class="dot" style="width: 40px; height: 40px; background: #06d6a0; top: 30%; left: 80%;"></div>
+      <div class="dot" style="width: 60px; height: 60px; background: #118ab2; top: 70%; left: 70%;"></div>
+      <div class="dot" style="width: 30px; height: 30px; background: #9c27b0; top: 10%; left: 50%;"></div>
+    </div>
+    
+    <div class="cta-content container">
+      <h2 class="cta-title">Ready to Start Coloring?</h2>
+      <p class="cta-text">Pre-order today and be among the first to experience our unique coloring adventure. Limited first edition copies available!</p>
+      <a href="pricing.html" class="btn">Pre-Order Now - Kshs 1500</a>
+    </div>
+  </section>
+
+  <script>
+    // Mobile menu toggle
+    document.addEventListener('DOMContentLoaded', function() {
+      const menuToggle = document.getElementById('menu-toggle');
+      const navigation = document.getElementById('navigation');
+      const navLinks = document.querySelectorAll('.navigation li a');
+      
+      menuToggle.addEventListener('click', function() {
+        menuToggle.classList.toggle('open');
+        navigation.classList.toggle('active');
+      });
+      
+      // Close menu when clicking on links
+      navLinks.forEach(link => {
+        link.addEventListener('click', function() {
+          menuToggle.classList.remove('open');
+          navigation.classList.remove('active');
+        });
+      });
+      
+      // Close menu when clicking outside
+      document.addEventListener('click', function(e) {
+        if (!menuToggle.contains(e.target) && !navigation.contains(e.target)) {
+          menuToggle.classList.remove('open');
+          navigation.classList.remove('active');
+        }
+      });
+      
+      // Scroll animation
+      const header = document.getElementById('header');
+      const book = document.getElementById('book');
+      const featureCards = document.querySelectorAll('.feature-card');
+      const coloringPages = document.querySelectorAll('.coloring-page');
+      
+      // Initial 3D book rotation
+      let initialRotation = 20;
+      updateBookRotation();
+      
+      // Sticky header
+      window.addEventListener('scroll', function() {
+        header.classList.toggle('sticky', window.scrollY > 0);
+        updateElements();
+      });
+      
+      // Update all scroll-based elements
+      function updateElements() {
+        updateBookRotation();
+        animateFeatures();
+        animateColoringPages();
+        updateActiveNavLink();
+      }
+      
+      // Book animation based on scroll
+      function updateBookRotation() {
+        const scrollPosition = window.scrollY;
+        const heroSection = document.querySelector('.hero');
+        const heroHeight = heroSection.offsetHeight;
+        const scrollPercentage = Math.min(scrollPosition / (heroHeight * 0.8), 1);
+        
+        // Calculate rotation and scale based on scroll
+        const rotateY = initialRotation + (scrollPercentage * 180);
+        const rotateX = scrollPercentage * 10;
+        const scale = 1 - (scrollPercentage * 0.2);
+        
+        // Apply transform to book
+        book.style.transform = `
+          rotateY(${rotateY}deg) 
+          rotateX(${rotateX}deg) 
+          scale(${scale})
+        `;
+      }
+      
+      // Animate features on scroll
+      function animateFeatures() {
+        const featuresSection = document.getElementById('features');
+        const featuresSectionTop = featuresSection.offsetTop;
+        const triggerPoint = window.scrollY + window.innerHeight * 0.7;
+        
+        if (triggerPoint > featuresSectionTop) {
+          featureCards.forEach((card, index) => {
+            setTimeout(() => {
+              card.classList.add('active');
+            }, index * 200);
+          });
+        }
+      }
+      
+      // Animate coloring pages preview
+      function animateColoringPages() {
+        const previewSection = document.getElementById('preview');
+        const previewSectionTop = previewSection.offsetTop;
+        const triggerPoint = window.scrollY + window.innerHeight * 0.7;
+        
+        if (triggerPoint > previewSectionTop) {
+          coloringPages.forEach((page, index) => {
+            setTimeout(() => {
+              page.classList.add('active');
+            }, index * 200);
+          });
+        }
+      }
+      
+      // Update active nav link based on scroll position
+      function updateActiveNavLink() {
+        const scrollPosition = window.scrollY + window.innerHeight / 2;
+        const sections = document.querySelectorAll('section');
+        
+        sections.forEach(section => {
+          const sectionTop = section.offsetTop - 100;
+          const sectionBottom = sectionTop + section.offsetHeight;
+          const sectionId = section.getAttribute('id');
+          
+          if (scrollPosition >= sectionTop && scrollPosition < sectionBottom) {
+            navLinks.forEach(link => {
+              link.classList.remove('active');
+              if (link.getAttribute('href') === '#' + sectionId) {
+                link.classList.add('active');
+              }
+            });
+          }
+        });
+      }
+      
+      // Run once to set initial states
+      updateElements();
+      
+      // Navigation smooth scroll
+      navLinks.forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+          e.preventDefault();
+          
+          const targetId = this.getAttribute('href');
+          const targetElement = document.querySelector(targetId);
+          
+          if (targetElement) {
+            window.scrollTo({
+              top: targetElement.offsetTop - 80,
+              behavior: 'smooth'
+            });
+            
+            // Update active nav link
+            navLinks.forEach(link => {
+              link.classList.remove('active');
+            });
+            this.classList.add('active');
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

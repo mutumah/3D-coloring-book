@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Mind at Ease Coloring Book</title>
+  <link rel="stylesheet" href="checkout.css">
+</head>
+<body>
+  <header class="header" id="header">
+    <a href="#" class="logo">Mind at Ease</a>
+    
+    <div class="menu-toggle" id="menu-toggle">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    
+    <ul class="navigation" id="navigation">
+      <li><a href="landing.html">Home</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="pricing.html">Pricing</a></li>
+      <li><a href="#checkout" class="active">Checkout</a></li>
+    </ul>
+  </header>
+
+    <!-- Add margin-top to container to account for fixed header -->
+    <div class="container" style="margin-top: 125px;">
+        <header>
+          <div class="heroSection">Oceanic Odyssey Collection</div>
+          <div class="secure-checkout">
+            
+          </div>
+        </header>
+        
+        <!-- Update the checkout-container div -->
+        <div class="checkout-container">
+          <!-- Add progress indicator -->
+          <div class="checkout-progress">
+            <div class="progress-step active" data-step="1">Order Summary</div>
+            <div class="progress-step" data-step="2">Information</div>
+            <div class="progress-step" data-step="3">Payment</div>
+          </div>
+
+          <!-- Wrap sections in steps -->
+          <div class="checkout-step active" id="step1">
+            <div class="order-summary">
+              
+              <div class="package-selected">
+                <div class="package-img">🎨</div>
+                <div class="package-details">
+                  <h4>Deluxe Package</h4>
+                  <div class="package-price">Kshs 2000</div>
+                  <div class="package-features">60 pages, artist guide, 12 pencils</div>
+                </div>
+              </div>            
+              
+              <div class="order-totals">
+                <div class="order-row">
+                  <div>Subtotal</div>
+                  <div>Kshs. 2000</div>
+                </div>
+               
+                <div class="order-row">
+                  <div>Tax</div>
+                  <div>Kshs. 250</div>
+                </div>
+                <div class="order-row final">
+                  <div>Total</div>
+                  <div>Kshs. 2250</div>
+                </div>
+              </div>
+              
+              <a href="#" class="btn" id="proceedToInfo">Proceed to Information</a>
+            </div>
+          </div>
+
+          <div class="checkout-step" id="step2">
+            <div class="checkout-form">
+              <div class="form-section">
+                <h3>Your Information</h3>
+                <div class="form-row half">
+                  <div>
+                    <label for="firstName">First Name</label>
+                    <input type="text" id="firstName" placeholder="John">
+                  </div>
+                  <div>
+                    <label for="lastName">Last Name</label>
+                    <input type="text" id="lastName" placeholder="Doe">
+                  </div>
+                </div>
+                <div class="form-row">
+                  <label for="email">Email</label>
+                  <input type="email" id="email" placeholder="your@email.com">
+                </div>
+                <div class="form-row">
+                  <label for="phone">Phone Number</label>
+                  <input type="tel" id="phone" placeholder="(+254) 700000000">
+                </div>
+              </div>
+              
+              <div class="button-group">
+                <button class="btn btn-outline" id="backToSummary">Back to Summary</button>
+                <button class="btn" id="proceedToPayment">Proceed to Payment</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="checkout-step" id="step3">
+            <div class="checkout-form">
+              <div class="form-section">
+                <h3>Payment Method</h3>
+                <div class="payment-options">
+                  <div class="payment-option active">Credit Card</div>
+                  <div class="payment-option">PayPal</div>
+                  <div class="payment-option">Apple Pay</div>
+                </div>
+                
+                <div class="form-row" style="margin-top: 20px;">
+                  <label for="cardname">Name on Card</label>
+                  <input type="text" id="cardname" placeholder="John Doe">
+                </div>
+                <div class="form-row">
+                  <label for="cardnumber">Card Number</label>
+                  <input type="text" id="cardnumber" placeholder="1234 5678 9012 3456">
+                </div>
+                <div class="form-row half">
+                  <div>
+                    <label for="expiration">Expiration Date</label>
+                    <input type="text" id="expiration" placeholder="MM/YY">
+                  </div>
+                  <div>
+                    <label for="cvv">Security Code (CVV)</label>
+                    <input type="text" id="cvv" placeholder="123">
+                  </div>
+                </div>
+                
+                <div class="button-group">
+                  <button class="btn btn-outline" id="backToInfo">Back to Information</button>
+                  <button class="btn" id="completePurchase">Complete Purchase</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <footer>
+          <p>&copy; 2025 Mind at Ease. All rights reserved.</p>
+          <p>By completing your purchase, you agree to our <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.</p>
+        </footer>
+      </div>
+    </div>
+
+  <script>
+    // Mobile menu toggle
+    document.addEventListener('DOMContentLoaded', function() {
+      const menuToggle = document.getElementById('menu-toggle');
+      const navigation = document.getElementById('navigation');
+      const navLinks = document.querySelectorAll('.navigation li a');
+      
+      menuToggle.addEventListener('click', function() {
+        menuToggle.classList.toggle('open');
+        navigation.classList.toggle('active');
+      });
+      
+      // Close menu when clicking on links
+      navLinks.forEach(link => {
+        link.addEventListener('click', function() {
+          menuToggle.classList.remove('open');
+          navigation.classList.remove('active');
+        });
+      });
+      
+      // Close menu when clicking outside
+      document.addEventListener('click', function(e) {
+        if (!menuToggle.contains(e.target) && !navigation.contains(e.target)) {
+          menuToggle.classList.remove('open');
+          navigation.classList.remove('active');
+        }
+      });
+      
+      // Scroll animation
+      const header = document.getElementById('header');
+      const book = document.getElementById('book');
+      const featureCards = document.querySelectorAll('.feature-card');
+      const coloringPages = document.querySelectorAll('.coloring-page');
+ 
+      // Sticky header
+      window.addEventListener('scroll', function() {
+        header.classList.toggle('sticky', window.scrollY > 0);
+      });
+      // Navigation smooth scroll
+      navLinks.forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+          const targetId = this.getAttribute('href');
+          
+          if (targetId.startsWith('#')) {
+            e.preventDefault();
+          const targetElement = document.querySelector(targetId);
+          
+          if (targetElement) {
+            window.scrollTo({
+              top: targetElement.offsetTop - 80,
+              behavior: 'smooth'
+            });
+            
+            // Update active nav link
+            navLinks.forEach(link => {
+              link.classList.remove('active');
+            });
+            this.classList.add('active');
+          }
+          }
+      });
+    });
+    });
+
+    // Checkout process
+    document.addEventListener('DOMContentLoaded', function() {
+    const steps = document.querySelectorAll('.checkout-step');
+    const progressSteps = document.querySelectorAll('.progress-step');
+    
+    function goToStep(stepNumber) {
+        // Hide all steps
+        steps.forEach(step => step.classList.remove('active'));
+        // Update progress indicator
+        progressSteps.forEach((step, index) => {
+            if (index < stepNumber) {
+                step.classList.add('active');
+            } else {
+                step.classList.remove('active');
+            }
+        });
+        // Show target step
+        document.getElementById(`step${stepNumber}`).classList.add('active');
+        // Scroll to top
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Forward navigation
+    document.getElementById('proceedToInfo').addEventListener('click', function(e) {
+        e.preventDefault();
+        goToStep(2);
+    });
+
+    document.getElementById('proceedToPayment').addEventListener('click', function(e) {
+        e.preventDefault();
+        // Validate information form
+        const firstName = document.getElementById('firstName').value;
+        const lastName = document.getElementById('lastName').value;
+        const email = document.getElementById('email').value;
+        const phone = document.getElementById('phone').value;
+
+        if (!firstName || !lastName || !email || !phone) {
+            alert('Please fill in all required fields');
+            return;
+        }
+        goToStep(3);
+    });
+
+    // Backward navigation
+    document.getElementById('backToSummary').addEventListener('click', function(e) {
+        e.preventDefault();
+        goToStep(1);
+    });
+
+    document.getElementById('backToInfo').addEventListener('click', function(e) {
+        e.preventDefault();
+        goToStep(2);
+    });
+
+    // Progress step clicking (optional)
+    progressSteps.forEach((step, index) => {
+        step.addEventListener('click', () => {
+            // Only allow going back to previous steps
+            if (getCurrentStep() > index + 1) {
+                goToStep(index + 1);
+            }
+        });
+    });
+
+    // Helper to get current step
+    function getCurrentStep() {
+        let currentStep = 1;
+        steps.forEach((step, index) => {
+            if (step.classList.contains('active')) {
+                currentStep = index + 1;
+            }
+        });
+        return currentStep;
+    }
+
+    // Complete Purchase button
+    document.getElementById('completePurchase').addEventListener('click', function(e) {
+        e.preventDefault();
+        // Add your payment validation here
+        alert('Purchase completed successfully!');
+        // Redirect to success page or show success message
+    });
+});
+
+document.addEventListener('DOMContentLoaded', function() {
+    // Get package details from URL parameters
+    const urlParams = new URLSearchParams(window.location.search);
+    const selectedPackage = urlParams.get('package');
+    const price = urlParams.get('price');
+
+    // Package configurations
+    const packages = {
+        standard: {
+            name: 'Standard Package',
+            price: 1500,
+            features: '40 pages, premium paper quality, digital PDF version',
+            tax: 200,
+            total: 1700,
+            emoji: '📘'  // Added emoji
+        },
+        deluxe: {
+            name: 'Deluxe Package',
+            price: 2000,
+            features: '60 pages, artist guide, 12 pencils, digital PDF version',
+            tax: 250,
+            total: 2250,
+            emoji: '🎨'  // Added emoji
+        },
+        special: {
+            name: 'Special Package',
+            price: 2600,
+            features: '80 pages, artist guide, 24 pencils, bonus designs, digital PDF version',
+            tax: 300,
+            total: 2900,
+            emoji: '✨'  // Added emoji
+        }
+    };
+
+    // Update checkout details based on selected package
+    function updateCheckoutDetails() {
+        const package = packages[selectedPackage] || packages.deluxe;
+
+        // Update package name
+        document.querySelector('.heroSection').textContent = package.name;
+        
+        // Update emoji icon
+        document.querySelector('.package-img').textContent = package.emoji;
+        
+        // Update package details
+        document.querySelector('.package-details h4').textContent = package.name;
+        document.querySelector('.package-price').textContent = `Kshs ${package.price}`;
+        document.querySelector('.package-features').textContent = package.features;
+
+        // Update order totals
+        document.querySelector('.order-row:first-child div:last-child').textContent = `Kshs ${package.price}`;
+        document.querySelector('.order-row:nth-child(2) div:last-child').textContent = `Kshs ${package.tax}`;
+        document.querySelector('.order-row.final div:last-child').textContent = `Kshs ${package.total}`;
+    }
+
+    // Call the function to update details
+    updateCheckoutDetails();
+
+    // ...existing checkout step navigation code...
+});
+  </script>
+</body>
+</html>
